@@ -1,0 +1,35 @@
+# AI tool files
+.agents/
+.claude/
+CLAUDE.md
+skills-lock.json
+
+# Java / Maven
+target/
+*.jar
+*.war
+*.class
+
+# Node / Vue
+node_modules/
+dist/
+package-lock.json
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Logs
+logs/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env / secrets
+.env
+*.env
+application-prod.yml
+application-prod.properties

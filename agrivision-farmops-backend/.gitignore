@@ -1,0 +1,27 @@
+# Java
+target/
+*.jar
+*.war
+*.class
+
+# Node
+node_modules/
+dist/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Logs
+logs/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Secret
+.env
+application-prod.yml
+application-prod.properties
