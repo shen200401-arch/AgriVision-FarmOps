@@ -1,0 +1,57 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: agrivision-mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: 123456
+      MYSQL_DATABASE: agrivision_farmops
+      TZ: Asia/Shanghai
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./agrivision-farmops-backend/sql:/docker-entrypoint-initdb.d
+    command:
+      --character-set-server=utf8mb4
+      --collation-server=utf8mb4_0900_ai_ci
+
+  redis:
+    image: redis:7
+    container_name: agrivision-redis
+    restart: always
+    ports:
+      - "6379:6379"
+
+  backend:
+    build:
+      context: ./agrivision-farmops-backend
+    container_name: agrivision-backend
+    restart: always
+    depends_on:
+      - mysql
+      - redis
+    environment:
+      MYSQL_URL: jdbc:mysql://mysql:3306/agrivision_farmops?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&useSSL=false
+      MYSQL_USERNAME: root
+      MYSQL_PASSWORD: 123456
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      REDIS_PASSWORD:
+      JWT_SECRET: agrivision-farmops-prod-secret-key-change-this-123456
+      JWT_EXPIRATION_SECONDS: 7200
+    ports:
+      - "8080:8080"
+
+  frontend:
+    build:
+      context: ./agrivision-farmops-frontend
+    container_name: agrivision-frontend
+    restart: always
+    depends_on:
+      - backend
+    ports:
+      - "80:80"
+
+volumes:
+  mysql_data:
